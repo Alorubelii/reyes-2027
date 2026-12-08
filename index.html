@@ -56,11 +56,11 @@ main{position:relative;z-index:1}
 </svg>
 
 <style>
-#gate{position:fixed;inset:0;z-index:20;background:radial-gradient(120% 80% at 50% 25%,#1d3466,#081022);display:grid;place-items:center;text-align:center;padding:24px;transition:opacity 1s ease .9s}
+#gate{position:fixed;inset:0;overflow-y:auto;z-index:20;background:radial-gradient(120% 80% at 50% 25%,#1d3466,#081022);display:grid;place-items:center;text-align:center;padding:24px;transition:opacity 1s ease .9s}
 #gate.gone{opacity:0;pointer-events:none}
-#gate h1{font-family:"Great Vibes",cursive;font-weight:400;font-size:clamp(64px,18vw,104px);color:var(--gold);margin:0;text-shadow:0 0 30px #f2c35b66}
+#gate h1{font-family:"Great Vibes",cursive;font-weight:400;font-size:clamp(56px,min(18vw,14vh),104px);color:var(--gold);margin:0;text-shadow:0 0 30px #f2c35b66}
 #gate p{margin:.2em auto 1.4em;max-width:22em;color:var(--soft)}
-#box{width:min(60vw,250px);display:block;margin:0 auto 4px;overflow:visible;animation:wob 2.6s ease-in-out infinite}
+#box{width:min(60vw,250px,32vh);display:block;margin:0 auto 4px;overflow:visible;animation:wob 2.6s ease-in-out infinite}
 #box .lid{transform-origin:20% 100%;transform-box:fill-box;transition:transform 1s cubic-bezier(.3,1.6,.5,1)}
 #gate.open #box .lid{transform:translate(-10px,-80px) rotate(-30deg)}
 #gate.open #box{animation:none}
@@ -95,11 +95,12 @@ main{position:relative;z-index:1}
 
 <main>
 <style>
-.hero{min-height:100vh;display:grid;grid-template-rows:auto 1fr auto;padding-top:clamp(40px,8vh,80px);padding-bottom:0;text-align:center}
+.hero{max-width:none;padding-inline:0;min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding-top:clamp(40px,8vh,80px);padding-bottom:0;text-align:center}
+.hero>div:first-child{max-width:760px;margin:0 auto;padding:0 max(6vw,20px)}
 .hero .tit{font-size:clamp(58px,16vw,96px);line-height:1;margin:0;text-shadow:0 0 30px #f2c35b55}
 .hero .lead{font-size:19px;color:var(--soft);max-width:26em;margin:.6em auto 0}
 .hero .hand{color:var(--gold2);font-size:27px;margin:.8em 0 0}
-.scene{width:calc(100% + 2*max(6vw,20px));margin:20px calc(-1*max(6vw,20px)) 0;display:block;align-self:end}
+.scene{width:100%;margin:20px 0 0;height:clamp(260px,44vh,520px);height:clamp(260px,44svh,520px);display:block;align-self:end;overflow:visible}
 .scene .walk{animation:walk 1.4s ease-in-out infinite}
 .scene .walk:nth-of-type(2){animation-delay:.45s}.scene .walk:nth-of-type(3){animation-delay:.9s}
 @keyframes walk{50%{transform:translateY(-2px)}}
@@ -121,11 +122,11 @@ main{position:relative;z-index:1}
     </defs>
     <path d="M231 54L70 186L78 192Z" fill="url(#tail)" opacity=".5"/>
     <g class="star"><circle cx="235" cy="50" r="50" fill="url(#sg)"/><path d="M235 22L240.5 44.5L263 50L240.5 55.5L235 78L229.5 55.5L207 50L229.5 44.5Z" fill="#fff6d6"/></g>
-    <path d="M0 190Q70 160 150 182T300 170V260H0Z" fill="#15274e"/>
+    <path d="M-2000 190H0Q70 160 150 182T300 170H2300V400H-2000Z" fill="#15274e"/>
     <use class="walk" href="#king" x="14" y="104" width="92" height="92"/>
     <use class="walk" href="#king" x="102" y="116" width="80" height="80"/>
     <use class="walk" href="#king" x="176" y="128" width="68" height="68"/>
-    <path d="M0 214Q90 190 175 210T300 204V260H0Z" fill="url(#dune)"/>
+    <path d="M-2000 214H0Q90 190 175 210T300 204H2300V400H-2000Z" fill="#0f1d3d"/>
   </svg>
 </section>
 
@@ -138,6 +139,8 @@ main{position:relative;z-index:1}
 .pol img,.pol>svg{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;border-radius:2px;background:#ddd}
 .pol .tag{font-weight:800;font-size:13px;color:var(--red);margin:12px 0 2px}
 .pol p{margin:0;font-family:Caveat,cursive;font-size:23px;line-height:1.15}
+.strip{scroll-padding-inline:max(6vw,20px)}
+@media(min-width:900px){.pol{flex-basis:300px}}
 .nav{display:flex;gap:10px;justify-content:center}
 .nav button{width:48px;height:48px;border-radius:50%;border:1px solid #f2c35b66;background:#f2c35b18;color:var(--gold2);font-size:20px}
 .nav button:focus-visible{outline:3px solid var(--gold)}
@@ -279,7 +282,7 @@ main{position:relative;z-index:1}
 
 <style>
 .vid{text-align:center}
-.vid video{width:100%;border-radius:18px;box-shadow:0 0 0 4px #f2c35b,0 16px 36px #000a;background:#000;margin-top:10px}
+.vid video{display:block;margin-inline:auto;width:auto;max-width:100%;height:auto;max-height:86vh;max-height:86svh;aspect-ratio:1080/1350;border-radius:18px;box-shadow:0 0 0 4px #f2c35b,0 16px 36px #000a;background:#000;margin-top:10px}
 .soon{border:2px dashed #f2c35b66;border-radius:18px;padding:44px 20px;color:var(--soft);background:#ffffff08}
 .end{text-align:center;padding-bottom:140px}
 .crowns{width:220px;height:70px;display:block;margin:0 auto 10px}
@@ -288,10 +291,10 @@ main{position:relative;z-index:1}
 <section class="band vid" aria-labelledby="vv">
   <h2 id="vv" class="reveal">Y ahora sí… dale al play</h2>
   <p class="intro reveal">Sube el volumen. Mejor con pañuelos cerca.</p>
-  <video id="video" controls playsinline preload="metadata" poster="fotos/ruben-elisa-velas.jpg" hidden>
+  <video id="video" controls playsinline webkit-playsinline preload="metadata" poster="fotos/portada-video.jpg">
     <source src="video/regalo.mp4" type="video/mp4">
   </video>
-  <div class="soon" id="soon">El vídeo llegará aquí muy pronto ✨</div>
+  <div class="soon" id="soon" hidden>El vídeo llegará aquí muy pronto ✨</div>
 </section>
 
 <section class="band end">
@@ -378,7 +381,7 @@ cv.tabIndex=0;cv.addEventListener('keydown',e=>{if(e.key==='Enter')finish()});
 
 /* --- vídeo (se muestra cuando exista video/regalo.mp4) --- */
 const v=document.getElementById('video');
-v.addEventListener('loadedmetadata',()=>{v.hidden=false;document.getElementById('soon').hidden=true});
+const vs=v.querySelector('source');vs.addEventListener('error',()=>{v.hidden=true;document.getElementById('soon').hidden=false});
 }
 </script>
 </body>
