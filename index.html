@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Para Elisa</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Great+Vibes&family=Caveat:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tierno, mágico y con guiños, una carta de los Reyes Magos la noche del 5 de enero
+   IDEA: la noche de Reyes: cielo estrellado, nieve, la estrella que guía a los tres Reyes y paquetes con lazo
+   PICTURE: los tres Reyes en camello cruzando las dunas bajo la estrella; después polaroids, guirnaldas de luces y cartas con sello real
+   COLOUR and TYPE: noche azul profundo, oro de corona, rojo y verde navideños de acento; Cinzel real + Great Vibes + Caveat + Nunito
+   LAYOUT: una columna para móvil, secciones separadas por guirnaldas de luces, fotos que se pasan con el dedo */
+:root{color-scheme:dark;--bg:#0b1630;--bg2:#13254a;--ink:#fbf3e4;--soft:#d9d3c7;--paper:#fffaf0;--gold:#f2c35b;--gold2:#ffe3a1;--red:#c8283c;--green:#2f7d4f;--baby:#a9d3f2}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 50%,var(--bg) 100%);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2{font-family:Cinzel,Georgia,serif;font-weight:700;line-height:1.1;text-wrap:balance;margin:0 0 .4em;color:var(--gold2)}
+h2{font-size:clamp(28px,7.5vw,42px);text-align:center;text-shadow:0 0 24px #f2c35b55}
+.script{font-family:"Great Vibes",cursive;font-weight:400;color:var(--gold)}
+.hand{font-family:Caveat,cursive;font-size:24px;line-height:1.2}
+.intro{text-align:center;color:var(--soft);max-width:30em;margin:0 auto 1.2em}
+.band{padding:clamp(40px,8vw,80px) max(6vw,20px);max-width:760px;margin:0 auto;position:relative}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}.reveal.on{opacity:1;transform:none}
+button{font:inherit;cursor:pointer}
+#sky,#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}#fx{z-index:30}
+main{position:relative;z-index:1}
+.lights{display:block;width:100%;height:46px;margin:0 auto}
+.lights .b{animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas><canvas id="fx" aria-hidden="true"></canvas>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="king" viewBox="0 -14 124 122">
+      <rect x="30" y="62" width="5" height="44" fill="#0a1226"/><rect x="42" y="62" width="5" height="44" fill="#0a1226"/>
+      <rect x="80" y="62" width="5" height="44" fill="#0a1226"/><rect x="92" y="62" width="5" height="44" fill="#0a1226"/>
+      <path d="M20 62Q22 40 45 38Q55 20 66 38Q78 40 88 52L100 30Q104 18 114 20L121 25L112 30L104 58Q100 69 88 69L30 69Q17 69 20 62Z" fill="#0a1226"/>
+      <path d="M43 42L67 42L56 4Z" fill="#0a1226"/>
+      <circle cx="56" cy="1" r="5.5" fill="#0a1226"/>
+      <path d="M49.5-3L51-11L54.5-5L56-13L57.5-5L61-11L62.5-3Z" fill="#f2c35b"/>
+      <path d="M40 66Q60 72 76 66" stroke="#f2c35b" stroke-width="2" fill="none" opacity=".7"/>
+    </symbol>
+    <symbol id="holly" viewBox="0 0 60 40">
+      <path d="M30 22C22 8 10 10 2 6c4 6 2 10 6 12-3 2-3 6-6 8 10-2 18 2 28-4Z" fill="#2f7d4f"/>
+      <path d="M30 22C38 8 50 10 58 6c-4 6-2 10-6 12 3 2 3 6 6 8-10-2-18 2-28-4Z" fill="#3d9563"/>
+      <circle cx="26" cy="24" r="5" fill="#c8283c"/><circle cx="34" cy="25" r="5" fill="#e0384d"/><circle cx="30" cy="18" r="5" fill="#c8283c"/>
+    </symbol>
+  </defs>
+</svg>
+
+<style>
+#gate{position:fixed;inset:0;z-index:20;background:radial-gradient(120% 80% at 50% 25%,#1d3466,#081022);display:grid;place-items:center;text-align:center;padding:24px;transition:opacity 1s ease .9s}
+#gate.gone{opacity:0;pointer-events:none}
+#gate h1{font-family:"Great Vibes",cursive;font-weight:400;font-size:clamp(64px,18vw,104px);color:var(--gold);margin:0;text-shadow:0 0 30px #f2c35b66}
+#gate p{margin:.2em auto 1.4em;max-width:22em;color:var(--soft)}
+#box{width:min(60vw,250px);display:block;margin:0 auto 4px;overflow:visible;animation:wob 2.6s ease-in-out infinite}
+#box .lid{transform-origin:20% 100%;transform-box:fill-box;transition:transform 1s cubic-bezier(.3,1.6,.5,1)}
+#gate.open #box .lid{transform:translate(-10px,-80px) rotate(-30deg)}
+#gate.open #box{animation:none}
+#box .glow{opacity:0;transition:opacity .6s .2s}#gate.open #box .glow{opacity:1}
+@keyframes wob{0%,78%,100%{transform:rotate(0)}84%{transform:rotate(-4deg)}90%{transform:rotate(4deg)}95%{transform:rotate(-2deg)}}
+.cta{background:linear-gradient(180deg,#ffd97f,#e8ac3a);color:#3a2200;border:0;border-radius:999px;padding:14px 32px;font-weight:800;font-size:18px;min-height:50px;box-shadow:0 0 0 3px #f2c35b44,0 10px 26px #0008}
+.cta:focus-visible{outline:3px solid var(--paper);outline-offset:3px}
+</style>
+<div id="gate">
+  <div>
+    <svg id="box" viewBox="0 0 200 200" aria-hidden="true">
+      <ellipse class="glow" cx="100" cy="70" rx="90" ry="60" fill="#ffe3a1" opacity=".5" style="filter:blur(18px)"/>
+      <ellipse cx="100" cy="190" rx="82" ry="7" fill="#0006"/>
+      <rect x="24" y="86" width="152" height="100" rx="6" fill="#c8283c"/>
+      <rect x="24" y="86" width="76" height="100" rx="6" fill="#a81f32"/>
+      <rect x="89" y="86" width="22" height="100" fill="#f2c35b"/>
+      <g fill="#ffffff22"><circle cx="45" cy="110" r="4"/><circle cx="65" cy="150" r="4"/><circle cx="140" cy="120" r="4"/><circle cx="155" cy="165" r="4"/><circle cx="125" cy="170" r="3"/><circle cx="45" cy="165" r="3"/></g>
+      <g class="lid">
+        <rect x="14" y="62" width="172" height="30" rx="6" fill="#e0384d"/>
+        <rect x="89" y="62" width="22" height="30" fill="#ffd97f"/>
+        <path d="M100 62C68 22 36 44 72 62Z" fill="#f2c35b"/>
+        <path d="M100 62C132 22 164 44 128 62Z" fill="#e0a83c"/>
+        <circle cx="100" cy="60" r="9" fill="#ffd97f"/>
+        <use href="#holly" x="118" y="58" width="44" height="30"/>
+      </g>
+    </svg>
+    <h1>Para Elisa</h1>
+    <p>Un regalo de parte de Sus Majestades los Reyes Magos de Oriente.</p>
+    <button class="cta" id="openBtn">Abrir el regalo</button>
+  </div>
+</div>
+
+<main>
+<style>
+.hero{min-height:100vh;display:grid;grid-template-rows:auto 1fr auto;padding-top:clamp(40px,8vh,80px);padding-bottom:0;text-align:center}
+.hero .tit{font-size:clamp(58px,16vw,96px);line-height:1;margin:0;text-shadow:0 0 30px #f2c35b55}
+.hero .lead{font-size:19px;color:var(--soft);max-width:26em;margin:.6em auto 0}
+.hero .hand{color:var(--gold2);font-size:27px;margin:.8em 0 0}
+.scene{width:calc(100% + 2*max(6vw,20px));margin:20px calc(-1*max(6vw,20px)) 0;display:block;align-self:end}
+.scene .walk{animation:walk 1.4s ease-in-out infinite}
+.scene .walk:nth-of-type(2){animation-delay:.45s}.scene .walk:nth-of-type(3){animation-delay:.9s}
+@keyframes walk{50%{transform:translateY(-2px)}}
+.scene .star{transform-origin:235px 50px;animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.12)}}
+</style>
+<section class="band hero">
+  <div>
+    <h1 class="script tit reveal">Querida Elisa</h1>
+    <p class="lead reveal">Este año los Reyes Magos hemos tenido un problema: lo que queríamos traerte no cabía en ninguna caja, ni a lomos del camello más grande. Así que te hemos hecho una web entera.</p>
+    <p class="hand reveal">Baja despacito, que hay sorpresas…</p>
+  </div>
+  <div></div>
+  <svg class="scene" viewBox="0 0 300 260" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+    <defs>
+      <radialGradient id="sg"><stop offset="0" stop-color="#fff6d6"/><stop offset=".25" stop-color="#f2c35b" stop-opacity=".7"/><stop offset="1" stop-color="#f2c35b" stop-opacity="0"/></radialGradient>
+      <linearGradient id="tail" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3a1" stop-opacity=".9"/><stop offset="1" stop-color="#ffe3a1" stop-opacity="0"/></linearGradient>
+      <linearGradient id="dune" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2f5c"/><stop offset="1" stop-color="#0b1630"/></linearGradient>
+    </defs>
+    <path d="M231 54L70 186L78 192Z" fill="url(#tail)" opacity=".5"/>
+    <g class="star"><circle cx="235" cy="50" r="50" fill="url(#sg)"/><path d="M235 22L240.5 44.5L263 50L240.5 55.5L235 78L229.5 55.5L207 50L229.5 44.5Z" fill="#fff6d6"/></g>
+    <path d="M0 190Q70 160 150 182T300 170V260H0Z" fill="#15274e"/>
+    <use class="walk" href="#king" x="14" y="104" width="92" height="92"/>
+    <use class="walk" href="#king" x="102" y="116" width="80" height="80"/>
+    <use class="walk" href="#king" x="176" y="128" width="68" height="68"/>
+    <path d="M0 214Q90 190 175 210T300 204V260H0Z" fill="url(#dune)"/>
+  </svg>
+</section>
+
+<style>
+.strip{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px max(6vw,20px) 30px;margin:0 calc(-1 * max(6vw,20px));scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.pol{flex:0 0 min(78vw,330px);scroll-snap-align:center;background:var(--paper);color:#2b1a14;padding:12px 12px 16px;border-radius:4px;box-shadow:0 14px 30px #000a;transform:rotate(var(--r,0deg));position:relative;margin:0}
+.pol::before{content:"";position:absolute;top:-10px;left:50%;width:84px;height:22px;margin-left:-42px;transform:rotate(-3deg);background:repeating-linear-gradient(45deg,#c8283cdd 0 8px,#fffaf0dd 8px 16px)}
+.pol .hl{position:absolute;right:-12px;bottom:-14px;width:62px;height:42px}
+.pol img,.pol>svg{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;border-radius:2px;background:#ddd}
+.pol .tag{font-weight:800;font-size:13px;color:var(--red);margin:12px 0 2px}
+.pol p{margin:0;font-family:Caveat,cursive;font-size:23px;line-height:1.15}
+.nav{display:flex;gap:10px;justify-content:center}
+.nav button{width:48px;height:48px;border-radius:50%;border:1px solid #f2c35b66;background:#f2c35b18;color:var(--gold2);font-size:20px}
+.nav button:focus-visible{outline:3px solid var(--gold)}
+.verdict{text-align:center;font-size:clamp(34px,9vw,46px);margin:.7em 0 0;line-height:1.1}
+</style>
+<section class="band" aria-labelledby="exp">
+  <h2 id="exp" class="reveal">Expediente Elisa</h2>
+  <p class="intro reveal">Los Reyes Magos lo vemos todo. Estas son las pruebas de que este año te has portado fenomenal. Pasa con el dedo.</p>
+  <div class="strip" id="strip1">
+    <figure class="pol" style="--r:-2deg"><img src="fotos/elisa-burro.jpg" alt="Elisa subida a un burro de bronce" loading="lazy"><div class="tag">Prueba nº 1</div><p>Doma cualquier medio de transporte. Hasta un burro de bronce. Con tacones.</p></figure>
+    <figure class="pol" style="--r:1.5deg"><img src="fotos/elisa-playa.jpg" alt="Elisa en la playa con gafas de sol" loading="lazy"><div class="tag">Prueba nº 2</div><p>Sale del agua con el pelo así… y aun así tiene más estilo que los otros tres juntos.</p></figure>
+    <figure class="pol" style="--r:-1deg"><img src="fotos/elisa-alonso-toros.jpg" alt="Elisa y Alonso con gafas de sol en la plaza" loading="lazy"><div class="tag">Prueba nº 3</div><p>Ha criado al niño más chulo de toda la plaza. Las gafas las elige ella.</p></figure>
+    <figure class="pol" style="--r:2deg"><img src="fotos/familia.jpg" alt="Alonso sacando la lengua con Elisa y Rubén" loading="lazy"><div class="tag">Prueba nº 4</div><p>En esta familia existen fotos serias. Esta no es una de ellas.</p></figure>
+    <figure class="pol" style="--r:-1.5deg"><img src="fotos/ruben-elisa-velas.jpg" alt="Elisa y Rubén en un concierto a la luz de las velas" loading="lazy"><div class="tag">Prueba nº 5</div><p>Aguanta a Rubén. Incluso cuando pone esta cara.</p></figure>
+    <figure class="pol" style="--r:1deg"><svg viewBox="0 0 400 500" role="img" aria-label="Un cuenco de aceitunas rellenas de anchoa" style="background:#f6e7c8">
+      <defs><radialGradient id="ol" cx=".35" cy=".3"><stop offset="0" stop-color="#b9c25a"/><stop offset="1" stop-color="#6c7a22"/></radialGradient>
+      <g id="o"><ellipse cx="0" cy="0" rx="34" ry="26" fill="url(#ol)"/><ellipse cx="6" cy="-2" rx="11" ry="8" fill="#8a4a2c"/><ellipse cx="2" cy="-5" rx="4" ry="2" fill="#c98a62"/></g></defs>
+      <text x="200" y="74" text-anchor="middle" font-family="Caveat,cursive" font-size="46" fill="#c8283c">Antojo oficial</text>
+      <ellipse cx="200" cy="400" rx="150" ry="26" fill="#0002"/>
+      <path d="M60 300Q200 330 340 300L320 380Q200 420 80 380Z" fill="#c8283c"/><ellipse cx="200" cy="300" rx="140" ry="30" fill="#e0384d"/>
+      <use href="#o" x="140" y="285"/><use href="#o" x="200" y="300"/><use href="#o" x="260" y="285"/><use href="#o" x="170" y="255"/><use href="#o" x="232" y="255"/><use href="#o" x="200" y="225"/>
+      <use href="#o" x="330" y="180" transform="rotate(25 330 180)"/>
+      <text x="200" y="470" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="22" fill="#2f7d4f">rellenas de anchoa</text>
+    </svg><div class="tag">Prueba nº 6</div><p>Aceitunas con anchoas. A cualquier hora. En cualquier cantidad. Que no falten en casa.</p><svg class="hl"><use href="#holly" width="100%" height="100%"/></svg></figure>
+  </div>
+  <div class="nav"><button data-strip="strip1" data-dir="-1" aria-label="Foto anterior">←</button><button data-strip="strip1" data-dir="1" aria-label="Foto siguiente">→</button></div>
+  <p class="script verdict reveal">Veredicto de Sus Majestades: culpable de ser la mejor mamá</p>
+</section>
+
+<div class="lights-slot"></div>
+
+<style>
+.paje{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin:18px 0 30px}
+.paje img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;box-shadow:0 10px 24px #0008;border:3px solid #fffaf0}
+.paje img:first-child{grid-row:span 2;aspect-ratio:auto;height:100%}
+.note{background:var(--paper);color:#2b1a14;border-radius:6px;padding:26px 22px 22px;box-shadow:0 12px 28px #0008;transform:rotate(-1deg);position:relative;border:6px solid transparent;background-clip:padding-box;outline:2px dashed #c8283c55;outline-offset:-12px}
+.note .hand{font-size:27px;margin:0}
+.note .sig{text-align:right;font-family:Caveat;font-size:27px;color:var(--red);margin:.4em 0 0}
+.note .hl{position:absolute;top:-22px;left:-14px;width:72px;height:48px}
+.stamp{position:absolute;top:-18px;right:14px;width:74px;height:84px;background:#fffaf0;border:2px dashed #c8283c;display:grid;place-items:center;transform:rotate(6deg);box-shadow:0 4px 10px #0004}
+.stamp span{font-family:Cinzel;font-size:9px;font-weight:700;color:#c8283c;text-align:center;line-height:1.2}
+</style>
+<section class="band" aria-labelledby="p1">
+  <h2 id="p1" class="reveal">Una carta de Alonso</h2>
+  <p class="intro reveal">6 años. Campeón con medalla, experto en fútbol, probador oficial de gorras de dinosaurio y, desde ya, hermano mayor. Nos pidió que te trajéramos esta nota.</p>
+  <div class="paje reveal">
+    <img src="fotos/alonso-medalla.jpg" alt="Alonso con su medalla" loading="lazy">
+    <img src="fotos/alonso-gorra.jpg" alt="Alonso con gorra de dinosaurio" loading="lazy">
+    <img src="fotos/alonso-estadio.jpg" alt="Alonso en un banquillo de estadio" loading="lazy">
+  </div>
+  <div class="note reveal">
+    <svg class="hl"><use href="#holly" width="100%" height="100%"/></svg>
+    <!-- EDITA: lo ideal es que Alonso dicte su mensaje y copiarlo tal cual -->
+    <p class="hand">Mamá, te quiero muchísimo. Voy a ser el mejor hermano mayor del mundo. Le voy a enseñar a Manuel a jugar al fútbol y le voy a dejar mis cromos (los repetidos).</p>
+    <p class="sig">Alonso</p>
+  </div>
+</section>
+
+<div class="lights-slot"></div>
+
+<style>
+.quiz{background:linear-gradient(180deg,#ffffff12,#ffffff06);border:2px solid #f2c35b66;border-radius:22px;padding:22px;box-shadow:0 0 40px #f2c35b18 inset}
+.quiz .q{font-weight:800;font-size:19px;margin:0 0 14px}
+.opts{display:grid;gap:10px}
+.opts button{text-align:left;min-height:52px;padding:12px 16px;border-radius:14px;border:1px solid #ffffff30;background:#ffffff0d;color:var(--ink);font-size:17px}
+.opts button:hover{background:#ffffff1f}.opts button:focus-visible{outline:3px solid var(--gold)}
+.opts button.ok{background:var(--green);border-color:#5fc28a;color:#fff}
+.fb{min-height:2.6em;margin:14px 0 0;font-family:Caveat;font-size:25px;color:var(--gold2);line-height:1.15}
+.qnext{margin-top:6px}
+.prog{font-size:14px;color:var(--soft);margin-bottom:8px}
+.prog b{color:var(--gold)}
+</style>
+<section class="band" aria-labelledby="qz">
+  <h2 id="qz" class="reveal">¿Cuánto sabes de Manuel?</h2>
+  <p class="intro reveal">Examen sorpresa de Sus Majestades. No te preocupes: es imposible suspender.</p>
+  <div class="quiz reveal" id="quiz" aria-live="polite"></div>
+</section>
+
+<div class="lights-slot"></div>
+
+<style>
+.scratch{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 0 0 4px #f2c35b,0 16px 40px #000a;aspect-ratio:706/900;max-width:440px;margin:0 auto;background:#111;touch-action:none}
+.scratch img{width:100%;height:100%;object-fit:cover;display:block}
+.scratch canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+.reveal-txt{text-align:center;opacity:0;transition:opacity 1s}.reveal-txt.on{opacity:1}
+.reveal-txt h3{font-family:"Great Vibes",cursive;font-weight:400;font-size:clamp(54px,14vw,76px);margin:.3em 0 0;color:var(--baby);text-shadow:0 0 24px #a9d3f255;line-height:1}
+.eco12{max-width:260px;margin:26px auto 0;text-align:left}.eco12::before{width:60px;margin-left:-30px}
+.baby-note{padding-top:64px;background:#eef7fd;color:#13324a;margin-top:30px;text-align:left;outline-color:#2f7ab355}
+.baby-note .sig{color:#2f7ab3}
+</style>
+<section class="band" aria-labelledby="mn">
+  <h2 id="mn" class="reveal">Alguien quiere saludarte</h2>
+  <p class="intro reveal">Rasca con el dedo para descubrir a alguien que todavía no conoces… pero que ya te conoce de sobra.</p>
+  <div class="scratch reveal" id="scratch">
+    <img src="fotos/eco-16.jpg" alt="Ecografía 3D de Manuel a las 16 semanas con el pulgar hacia arriba">
+    <canvas id="scr" aria-label="Zona para rascar"></canvas>
+  </div>
+  <div class="reveal-txt" id="mnTxt">
+    <h3>Es Manuel</h3>
+    <p class="hand" style="color:var(--gold2);font-size:28px;margin:.2em 0 0">16 semanas y ya con el pulgar para arriba: “Todo va bien, mamá”.</p>
+    <figure class="pol eco12" style="--r:-3deg"><img src="fotos/eco-12.jpg" alt="Ecografía de Manuel a las 12 semanas" loading="lazy" style="aspect-ratio:815/623"><p>Así era a las 12 semanas. ¡Cómo ha crecido!</p></figure>
+    <p style="color:var(--soft);margin:.6em 0 0">Los Reyes también hemos pasado por la barriga a recoger su carta.</p>
+    <div class="note baby-note">
+      <div class="stamp"><span>CORREO<br>REAL<br>★<br>DESDE LA<br>BARRIGA</span></div>
+      <!-- EDITA: mensaje de Manuel desde la barriga -->
+      <p class="hand">Hola mamá. Aquí dentro se está calentito y se oye todo, ¿eh? Oigo los besos que papi y Alonso le dan a la barriga, las marchitas de Semana Santa… y hasta cuando papá se enfada, que desde aquí se le escucha perfectamente. Perdona por los ascos, el cansancio y las patadas que vienen: prometo compensarte con muchos besos. Tengo muchas ganas de conocerte.</p>
+      <p class="sig">Manuel (desde la barriga)</p>
+    </div>
+  </div>
+</section>
+
+<div class="lights-slot"></div>
+
+<style>
+.final img{width:100%;border-radius:18px;box-shadow:0 16px 36px #000a;margin:6px 0 34px;border:4px solid #fffaf0;aspect-ratio:4/3;object-fit:cover}
+.letter{background:var(--paper);color:#2b1a14;border-radius:8px;padding:clamp(26px,6vw,40px);box-shadow:0 16px 40px #000a;position:relative;border-top:10px solid transparent;border-image:repeating-linear-gradient(90deg,#c8283c 0 18px,#fffaf0 18px 26px,#2f7d4f 26px 44px,#fffaf0 44px 52px) 10}
+.letter p{margin:0 0 .9em;font-size:18px}
+.letter .open{font-family:"Great Vibes",cursive;font-size:40px;color:var(--red);margin-bottom:.3em;line-height:1}
+.letter .sig{font-family:"Great Vibes",cursive;font-size:38px;color:var(--red);text-align:right;margin:0;line-height:1.1}
+.letter .stamp{top:-30px}
+</style>
+<section class="band final" aria-labelledby="p3">
+  <h2 id="p3" class="reveal">Y una carta de Rubén</h2>
+  <p class="intro reveal">La dejó junto a su carta a los Reyes. Nos pareció que tenía que llegarte a ti.</p>
+  <img class="reveal" src="fotos/ruben-alonso-sofa.jpg" alt="Rubén y Alonso en el sofá" loading="lazy">
+  <div class="letter reveal">
+    <div class="stamp"><span>CORREO<br>REAL<br>★<br>DE<br>ORIENTE</span></div>
+    <!-- EDITA: esta es la carta de Rubén; cámbiala con tus palabras -->
+    <p class="open">Cariño:</p>
+    <p>Llevo días pensando qué escribir en la carta de los Reyes y siempre llego a lo mismo: lo mejor que tengo me lo has dado tú. Nuestro niño Alonso, que es lo más bonito que he visto nunca, y ahora Manuel, al que estás haciendo crecer con una fuerza que no sé de dónde sacas.</p>
+    <p>Sé que estos meses no son fáciles. El cansancio, las noches, el cuerpo que cambia… y aun así sigues cuidándonos a todos como si nada.</p>
+    <p>Lo que de verdad quiero no se compra en ninguna tienda. Solo quiero decirte que te veo, que te admiro y que no podría haber elegido mejor compañera para esta aventura.</p>
+    <p>Pronto seremos cuatro. Y no puedo esperar.</p>
+    <p class="sig">Te quiero. Rubén</p>
+  </div>
+</section>
+
+<div class="lights-slot"></div>
+
+<style>
+.vid{text-align:center}
+.vid video{width:100%;border-radius:18px;box-shadow:0 0 0 4px #f2c35b,0 16px 36px #000a;background:#000;margin-top:10px}
+.soon{border:2px dashed #f2c35b66;border-radius:18px;padding:44px 20px;color:var(--soft);background:#ffffff08}
+.end{text-align:center;padding-bottom:140px}
+.crowns{width:220px;height:70px;display:block;margin:0 auto 10px}
+.end .script{font-size:clamp(52px,14vw,76px);line-height:1;margin:.1em 0 .2em;text-shadow:0 0 30px #f2c35b55}
+</style>
+<section class="band vid" aria-labelledby="vv">
+  <h2 id="vv" class="reveal">Y ahora sí… dale al play</h2>
+  <p class="intro reveal">Sube el volumen. Mejor con pañuelos cerca.</p>
+  <video id="video" controls playsinline preload="metadata" poster="fotos/ruben-elisa-velas.jpg" hidden>
+    <source src="video/regalo.mp4" type="video/mp4">
+  </video>
+  <div class="soon" id="soon">El vídeo llegará aquí muy pronto ✨</div>
+</section>
+
+<section class="band end">
+  <svg class="crowns reveal" viewBox="0 0 220 70" aria-hidden="true">
+    <g fill="#f2c35b"><path d="M10 60L14 26L30 44L40 18L50 44L66 26L70 60Z"/><path d="M80 60L84 20L100 40L110 8L120 40L136 20L140 60Z"/><path d="M150 60L154 26L170 44L180 18L190 44L206 26L210 60Z"/></g>
+    <g fill="#c8283c"><circle cx="40" cy="52" r="4"/><circle cx="110" cy="50" r="5"/><circle cx="180" cy="52" r="4"/></g>
+    <g fill="#5fc28a"><circle cx="25" cy="53" r="3"/><circle cx="55" cy="53" r="3"/><circle cx="92" cy="52" r="3"/><circle cx="128" cy="52" r="3"/><circle cx="165" cy="53" r="3"/><circle cx="195" cy="53" r="3"/></g>
+  </svg>
+  <p class="script reveal">Feliz día de Reyes</p>
+  <p class="hand reveal" style="font-size:30px">Con todo nuestro cariño,<br>Melchor, Gaspar y Baltasar</p>
+  <p class="reveal" style="color:var(--soft);font-size:15px">Noche de Reyes de 2027</p>
+</section>
+</main>
+
+<script>
+{
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* --- guirnaldas de luces entre secciones --- */
+const cols=['#f2c35b','#c8283c','#5fc28a','#a9d3f2','#ffe3a1'];
+const bulbs=Array.from({length:13},(_,i)=>{const x=15+i*30,y=10+Math.sin((i/12)*Math.PI)*20;return `<line x1="${x}" y1="${y-6}" x2="${x}" y2="${y}" stroke="#2a3a5e" stroke-width="2"/><ellipse class="b" cx="${x}" cy="${y+6}" rx="5" ry="7.5" fill="${cols[i%5]}" style="animation-delay:${(i%4)*.6}s;filter:drop-shadow(0 0 5px ${cols[i%5]})"/>`}).join('');
+document.querySelectorAll('.lights-slot').forEach(s=>s.innerHTML=`<svg class="lights" viewBox="0 0 400 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 2Q200 54 400 2" stroke="#2a3a5e" stroke-width="2" fill="none"/>${bulbs}</svg>`);
+
+/* --- estrellas, nieve y confeti --- */
+const sky=document.getElementById('sky'),sx=sky.getContext('2d'),fx=document.getElementById('fx'),fc=fx.getContext('2d');let stars=[],snow=[],burst=[];
+const size=()=>{const d=devicePixelRatio||1;for(const c of[sky,fx]){c.width=innerWidth*d;c.height=innerHeight*d;c.getContext('2d').setTransform(d,0,0,d,0,0)}
+ stars=Array.from({length:Math.round(innerWidth*innerHeight/7000)},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.3+.3,p:Math.random()*6}));
+ snow=Array.from({length:Math.round(innerWidth/9)},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2.2+.8,v:Math.random()*.6+.3,w:Math.random()*6}))};
+size();addEventListener('resize',size);
+const loop=t=>{sx.clearRect(0,0,innerWidth,innerHeight);
+  for(const s of stars){sx.globalAlpha=.3+.4*Math.sin(t/900+s.p);sx.fillStyle='#fff3cf';sx.beginPath();sx.arc(s.x,s.y,s.r,0,7);sx.fill()}
+  sx.fillStyle='#ffffff';for(const f of snow){f.y+=f.v;f.x+=Math.sin(t/1500+f.w)*.3;if(f.y>innerHeight+4){f.y=-4;f.x=Math.random()*innerWidth}sx.globalAlpha=.75;sx.beginPath();sx.arc(f.x,f.y,f.r,0,7);sx.fill()}
+  fc.clearRect(0,0,innerWidth,innerHeight);burst=burst.filter(b=>b.l>0);for(const b of burst){b.x+=b.vx;b.y+=b.vy;b.vy+=.12;b.vx*=.99;b.l-=1;fc.globalAlpha=Math.min(1,b.l/40);fc.fillStyle=b.c;fc.save();fc.translate(b.x,b.y);fc.rotate(b.l/10);
+   if(b.s){fc.beginPath();for(let k=0;k<10;k++){const a=k*Math.PI/5,rr=k%2?2.5:6;fc.lineTo(Math.cos(a)*rr,Math.sin(a)*rr)}fc.fill()}else fc.fillRect(-4,-2,8,4);fc.restore()}fc.globalAlpha=1;
+  sx.globalAlpha=1;if(!still)requestAnimationFrame(loop)};
+requestAnimationFrame(loop);
+const confetti=(x,y,n=120)=>{const c=['#f2c35b','#ffe3a1','#c8283c','#5fc28a','#fffaf0'];for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=3+Math.random()*7;burst.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-4,l:90+Math.random()*70,c:c[i%5],s:i%3===0})}};
+
+/* --- abrir regalo --- */
+const gate=document.getElementById('gate');
+document.getElementById('openBtn').addEventListener('click',()=>{gate.classList.add('open');confetti(innerWidth/2,innerHeight*.33,180);setTimeout(()=>gate.classList.add('gone'),200);setTimeout(()=>gate.remove(),2200)});
+
+/* --- aparecer al bajar --- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* --- flechas del carrusel --- */
+document.querySelectorAll('[data-strip]').forEach(b=>b.addEventListener('click',()=>{const s=document.getElementById(b.dataset.strip);s.scrollBy({left:s.clientWidth*.8*b.dataset.dir,behavior:'smooth'})}));
+
+/* --- examen --- */
+const Q=[
+ {q:'¿Qué pedirá Manuel para su primera comida?',o:['Leche, como todos','Potito de verduras','Aceitunas con anchoas'],ok:2,f:['Eso dicen los libros…','Ni hablar.','¡Claro! Lleva meses entrenando con mamá.']},
+ {q:'¿Qué hará Manuel nada más nacer?',o:['Pedir el wifi','Llorar porque fuera hace frío','Mirar a mamá y enamorarse'],ok:2,f:['Todavía no, eso será a los 12 años.','Probablemente también, sí.','¡Exacto! Como le pasó a papá.']},
+ {q:'¿A quién se parecerá?',o:['A mamá','A papá','A Alonso','Al burro de bronce'],ok:0,f:['Eso esperamos todos.','Valiente respuesta…','Pues sería guapísimo.','Lo descartamos por ahora.']},
+ {q:'¿Qué será lo primero que le regale Alonso?',o:['Un balón','Su medalla','Sus cromos repetidos'],ok:0,f:['¡Correcto! Y le enseñará a chutarlo antes de andar.','Esa no la suelta ni loco.','Esos se los guarda para cambiarlos en el cole.']},
+ {q:'¿Quién le va a querer más?',o:['Mamá','Papá','Alonso','Todos a la vez'],ok:3,f:['Fuerte candidata…','Va a dar guerra…','Ya lo está diciendo en el cole…','¡Eso es! Imposible elegir.']}
+];
+const qz=document.getElementById('quiz');let qi=0;
+const showQ=()=>{if(qi>=Q.length){qz.innerHTML='<p class="q">Nota final: 100% mamá ★★★★★</p><p class="fb" style="min-height:0">Aprobada con matrícula de honor. Manuel ya sabía que lo harías genial.</p>';const r=qz.getBoundingClientRect();confetti(r.left+r.width/2,r.top+40,140);return}
+ const x=Q[qi];qz.innerHTML=`<div class="prog">Pregunta <b>${qi+1}</b> de ${Q.length}</div><p class="q"></p><div class="opts">${x.o.map((_,i)=>`<button data-i="${i}"></button>`).join('')}</div><p class="fb"></p>`;
+ qz.querySelector('.q').textContent=x.q;qz.querySelectorAll('.opts button').forEach((b,i)=>{b.textContent=x.o[i];b.addEventListener('click',()=>{
+  qz.querySelector('.fb').textContent=x.f[i];
+  if(i===x.ok){b.classList.add('ok');qz.querySelectorAll('.opts button').forEach(o=>o.disabled=true);const n=document.createElement('button');n.className='cta qnext';n.textContent=qi<Q.length-1?'Siguiente':'Ver nota';n.addEventListener('click',()=>{qi++;showQ()});qz.appendChild(n)}
+ })})};
+showQ();
+
+/* --- rasca y descubre --- */
+const box=document.getElementById('scratch'),cv=document.getElementById('scr'),cx=cv.getContext('2d');let done=false,drawn=0;
+const paint=()=>{const r=box.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;cx.setTransform(d,0,0,d,0,0);
+ const g=cx.createLinearGradient(0,0,r.width,r.height);g.addColorStop(0,'#e8ac3a');g.addColorStop(.45,'#ffe3a1');g.addColorStop(1,'#d9982a');cx.fillStyle=g;cx.fillRect(0,0,r.width,r.height);
+ cx.fillStyle='#ffffff66';for(let i=0;i<40;i++){const x=(i*97)%r.width,y=(i*53)%r.height,s=i%3+2;cx.beginPath();for(let k=0;k<10;k++){const a=k*Math.PI/5,rr=k%2?s*.4:s;cx.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}cx.fill()}
+ cx.fillStyle='#7a1020';cx.font='700 34px Caveat, cursive';cx.textAlign='center';cx.fillText('Rasca aquí',r.width/2,r.height/2);cx.font='600 15px Nunito, sans-serif';cx.fillText('con el dedo',r.width/2,r.height/2+26)};
+const ro=new ResizeObserver(()=>{if(!done)paint()});ro.observe(box);
+document.fonts&&document.fonts.ready.then(()=>{if(!done)paint()});
+let down=false;
+const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+const scr=e=>{if(!down||done)return;const[x,y]=pos(e);cx.globalCompositeOperation='destination-out';cx.beginPath();cx.arc(x,y,28,0,7);cx.fill();cx.globalCompositeOperation='source-over';if(++drawn%12===0)check()};
+const check=()=>{const d=cx.getImageData(0,0,cv.width,cv.height).data;let c=0;for(let i=3;i<d.length;i+=64)if(d[i]===0)c++;if(c/(d.length/64)>.5)finish()};
+const finish=()=>{if(done)return;done=true;cv.style.transition='opacity 1s';cv.style.opacity=0;document.getElementById('mnTxt').classList.add('on');const r=box.getBoundingClientRect();confetti(r.left+r.width/2,r.top+r.height/2,180)};
+cv.addEventListener('pointerdown',e=>{down=true;cv.setPointerCapture(e.pointerId);scr(e)});
+cv.addEventListener('pointermove',scr);
+addEventListener('pointerup',()=>{down=false});
+cv.tabIndex=0;cv.addEventListener('keydown',e=>{if(e.key==='Enter')finish()});
+
+/* --- vídeo (se muestra cuando exista video/regalo.mp4) --- */
+const v=document.getElementById('video');
+v.addEventListener('loadedmetadata',()=>{v.hidden=false;document.getElementById('soon').hidden=true});
+}
+</script>
+</body>
+</html>
